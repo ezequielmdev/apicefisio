@@ -1,26 +1,53 @@
-import {
-  Activity,
-  HeartHandshake,
-  ShieldCheck,
-  Sparkles,
-  TrendingUp,
-  UserCheck,
-  type LucideIcon,
-} from 'lucide-react';
+import type { ComponentType } from 'react';
 import {
   DIFFERENTIALS,
   type DifferentialIconKey,
 } from '../../data/differentials';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Reveal } from '../ui/Reveal';
+import {
+  DiffActivityIcon,
+  DiffCareIcon,
+  DiffEvolutionIcon,
+  DiffHeartCareIcon,
+  DiffShieldIcon,
+  DiffSpaceSparklesIcon,
+} from '../icons/DifferentialsAnimatedIcons';
 
-const ICON_MAP: Record<DifferentialIconKey, LucideIcon> = {
-  userCheck: UserCheck,
-  activity: Activity,
-  trendingUp: TrendingUp,
-  sparkles: Sparkles,
-  heartHandshake: HeartHandshake,
-  shieldCheck: ShieldCheck,
+const ICON_CONFIG: Record<
+  DifferentialIconKey,
+  { Icon: ComponentType; badgeClass: string }
+> = {
+  userCheck: {
+    Icon: DiffCareIcon,
+    badgeClass:
+      'bg-emerald-500/12 border-emerald-400/25 shadow-[0_8px_24px_rgba(16,185,129,0.18)]',
+  },
+  activity: {
+    Icon: DiffActivityIcon,
+    badgeClass:
+      'bg-sky-500/12 border-sky-400/25 shadow-[0_8px_24px_rgba(14,165,233,0.18)]',
+  },
+  trendingUp: {
+    Icon: DiffEvolutionIcon,
+    badgeClass:
+      'bg-indigo-500/12 border-indigo-400/25 shadow-[0_8px_24px_rgba(99,102,241,0.18)]',
+  },
+  sparkles: {
+    Icon: DiffSpaceSparklesIcon,
+    badgeClass:
+      'bg-amber-500/12 border-amber-400/25 shadow-[0_8px_24px_rgba(245,158,11,0.18)]',
+  },
+  heartHandshake: {
+    Icon: DiffHeartCareIcon,
+    badgeClass:
+      'bg-rose-500/12 border-rose-400/25 shadow-[0_8px_24px_rgba(244,63,94,0.18)]',
+  },
+  shieldCheck: {
+    Icon: DiffShieldIcon,
+    badgeClass:
+      'bg-teal-500/12 border-teal-400/25 shadow-[0_8px_24px_rgba(20,184,166,0.18)]',
+  },
 };
 
 export function Differentials() {
@@ -50,15 +77,17 @@ export function Differentials() {
 
         <div className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 lg:gap-6">
           {DIFFERENTIALS.map((item, index) => {
-            const Icon = ICON_MAP[item.icon];
+            const { Icon, badgeClass } = ICON_CONFIG[item.icon];
             return (
               <Reveal key={item.id} delay={index * 0.06}>
-                <div className="group h-full rounded-2xl bg-white/[0.05] backdrop-blur-sm border border-white/12 p-4 sm:p-6 lg:p-7 transition-all duration-300 hover:bg-white/[0.09] hover:border-apice-200/35 hover:-translate-y-1">
-                  <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-apice-200/15 text-apice-200 border border-apice-200/20 transition-all duration-300 group-hover:bg-apice-200 group-hover:text-apice-950">
-                    <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                <div className="group h-full rounded-2xl bg-white/[0.05] backdrop-blur-sm border border-white/12 p-4 sm:p-6 lg:p-7 transition-all duration-300 hover:bg-white/[0.09] hover:border-white/25 hover:-translate-y-1">
+                  <div
+                    className={`flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-105 ${badgeClass}`}
+                  >
+                    <Icon />
                   </div>
 
-                  <h3 className="mt-3.5 sm:mt-5 font-display text-sm sm:text-lg lg:text-xl font-bold text-white leading-snug">
+                  <h3 className="mt-4 sm:mt-5 font-display text-sm sm:text-lg lg:text-xl font-bold text-white leading-snug">
                     {item.title}
                   </h3>
 
