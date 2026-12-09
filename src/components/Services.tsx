@@ -48,7 +48,7 @@ export function Services() {
                     onClick={() => setSelectedCategory(category)}
                     className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 cursor-pointer ${
                       isActive
-                        ? 'bg-apice-800 text-white shadow-[0_6px_16px_rgba(37,60,6,0.2)]'
+                        ? 'bg-apice-800 text-white shadow-[0_6px_16px_rgba(17,20,23,0.2)]'
                         : 'bg-surface text-ink/75 hover:bg-apice-50 hover:text-apice-800 border border-apice-800/10'
                     }`}
                   >
@@ -76,7 +76,7 @@ export function Services() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="group flex flex-col overflow-hidden rounded-2xl bg-white border border-apice-800/10 shadow-[0_6px_24px_rgba(26,31,22,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-apice-800/25 hover:shadow-[0_18px_40px_rgba(37,60,6,0.1)]"
+                  className="group flex flex-col overflow-hidden rounded-2xl bg-white border border-apice-800/10 shadow-[0_6px_24px_rgba(17,20,23,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-apice-800/25 hover:shadow-[0_18px_40px_rgba(17,20,23,0.1)]"
                 >
                   {/* Imagem do Serviço */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface">

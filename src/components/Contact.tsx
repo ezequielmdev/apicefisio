@@ -164,7 +164,7 @@ export function Contact() {
 
             {/* Mapa Interativo Google Maps */}
             <Reveal delay={0.1}>
-              <div className="relative z-0 isolate overflow-hidden rounded-[1.75rem] border border-apice-800/12 bg-surface shadow-[0_10px_30px_rgba(26,31,22,0.05)]">
+              <div className="relative z-0 isolate overflow-hidden rounded-[1.75rem] border border-apice-800/12 bg-surface shadow-[0_10px_30px_rgba(17,20,23,0.05)]">
                 <div className="flex items-center justify-between gap-3 px-5 py-3 bg-white border-b border-apice-800/10">
                   <div className="flex items-center gap-2 text-xs font-semibold text-apice-800">
                     <MapPin className="w-3.5 h-3.5 shrink-0" />
@@ -193,7 +193,7 @@ export function Contact() {
 
           {/* Coluna Direita: Formulário de Contato Integrado ao WhatsApp */}
           <Reveal delay={0.12} className="lg:col-span-6">
-            <div className="h-full rounded-[1.75rem] bg-white p-6 sm:p-8 lg:p-10 border border-apice-800/12 shadow-[0_16px_44px_rgba(26,31,22,0.06)]">
+            <div className="h-full rounded-[1.75rem] bg-white p-6 sm:p-8 lg:p-10 border border-apice-800/12 shadow-[0_16px_44px_rgba(17,20,23,0.06)]">
               <h3 className="font-display text-2xl font-bold text-ink">
                 Envie uma mensagem
               </h3>
@@ -290,7 +290,7 @@ export function Contact() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-apice-800 px-6 py-4 text-sm sm:text-base font-semibold text-white shadow-[0_12px_28px_rgba(37,60,6,0.22)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 cursor-pointer"
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-apice-800 px-6 py-4 text-sm sm:text-base font-semibold text-white shadow-[0_12px_28px_rgba(17,20,23,0.22)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>Enviar mensagem pelo WhatsApp</span>

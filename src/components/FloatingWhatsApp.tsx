@@ -9,7 +9,7 @@ export function FloatingWhatsApp() {
       {/* Tooltip discreta exibida ao passar o mouse no desktop (não obstrui conteúdo) */}
       <span
         aria-hidden="true"
-        className="pointer-events-none hidden md:inline-flex items-center rounded-full bg-white/95 backdrop-blur-md px-4 py-2 text-xs font-semibold text-apice-900 shadow-[0_10px_28px_rgba(26,31,22,0.14)] border border-apice-800/12 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
+        className="pointer-events-none hidden md:inline-flex items-center rounded-full bg-white/95 backdrop-blur-md px-4 py-2 text-xs font-semibold text-apice-900 shadow-[0_10px_28px_rgba(17,20,23,0.14)] border border-apice-800/12 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
       >
         Agende pelo WhatsApp
       </span>

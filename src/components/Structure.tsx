@@ -98,7 +98,7 @@ export function Structure() {
                   type="button"
                   onClick={() => setActiveIndex(index)}
                   aria-label={`Ampliar foto: ${photo.title}`}
-                  className="group relative block w-full overflow-hidden rounded-[1.5rem] bg-white text-left shadow-[0_10px_30px_rgba(26,31,22,0.06)] border border-apice-800/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-apice-800 cursor-pointer"
+                  className="group relative block w-full overflow-hidden rounded-[1.5rem] bg-white text-left shadow-[0_10px_30px_rgba(17,20,23,0.06)] border border-apice-800/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-apice-800 cursor-pointer"
                 >
                   <div className="aspect-[16/11] sm:aspect-[16/10] w-full overflow-hidden bg-apice-50">
                     <img

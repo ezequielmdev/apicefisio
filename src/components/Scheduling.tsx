@@ -61,8 +61,8 @@ export function Scheduling() {
             const Icon = step.icon;
             return (
               <Reveal key={step.number} delay={index * 0.1}>
-                <div className="relative flex h-full flex-col items-center text-center rounded-[1.75rem] bg-white p-7 sm:p-8 border border-apice-800/12 shadow-[0_10px_30px_rgba(26,31,22,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-apice-800/25 hover:shadow-[0_18px_40px_rgba(37,60,6,0.08)]">
-                  <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-apice-800 text-white shadow-[0_10px_24px_rgba(37,60,6,0.25)]">
+                <div className="relative flex h-full flex-col items-center text-center rounded-[1.75rem] bg-white p-7 sm:p-8 border border-apice-800/12 shadow-[0_10px_30px_rgba(17,20,23,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-apice-800/25 hover:shadow-[0_18px_40px_rgba(17,20,23,0.08)]">
+                  <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-apice-800 text-white shadow-[0_10px_24px_rgba(17,20,23,0.25)]">
                     <Icon className="w-7 h-7" />
                     <span className="absolute -top-2.5 -right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-apice-100 text-xs font-extrabold text-apice-900 border-2 border-white">
                       {step.number}
@@ -95,7 +95,7 @@ export function Scheduling() {
                 href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 rounded-full bg-apice-800 px-8 sm:px-10 py-4 sm:py-4.5 text-sm sm:text-base font-bold uppercase tracking-wide text-white shadow-[0_14px_34px_rgba(37,60,6,0.28)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 hover:shadow-[0_20px_42px_rgba(37,60,6,0.34)]"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-apice-800 px-8 sm:px-10 py-4 sm:py-4.5 text-sm sm:text-base font-bold uppercase tracking-wide text-white shadow-[0_14px_34px_rgba(17,20,23,0.28)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 hover:shadow-[0_20px_42px_rgba(17,20,23,0.34)]"
               >
                 <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span>QUERO AGENDAR MINHA AVALIAÇÃO</span>

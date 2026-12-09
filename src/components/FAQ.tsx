@@ -27,7 +27,7 @@ export function FAQ() {
             />
 
             <Reveal delay={0.12}>
-              <div className="mt-8 rounded-2xl bg-white p-6 border border-apice-800/10 shadow-[0_8px_28px_rgba(26,31,22,0.04)]">
+              <div className="mt-8 rounded-2xl bg-white p-6 border border-apice-800/10 shadow-[0_8px_28px_rgba(17,20,23,0.04)]">
                 <div className="flex items-center gap-3">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-apice-50 text-apice-800">
                     <MessageCircleQuestion className="w-5 h-5" />
@@ -64,7 +64,7 @@ export function FAQ() {
                   <div
                     className={`overflow-hidden rounded-2xl bg-white border transition-all duration-200 ${
                       isOpen
-                        ? 'border-apice-800/30 shadow-[0_12px_30px_rgba(37,60,6,0.07)]'
+                        ? 'border-apice-800/30 shadow-[0_12px_30px_rgba(17,20,23,0.07)]'
                         : 'border-apice-800/10 hover:border-apice-800/20'
                     }`}
                   >

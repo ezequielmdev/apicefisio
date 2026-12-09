@@ -58,7 +58,7 @@ export function About() {
                 className="absolute -top-4 -left-4 h-24 w-24 rounded-2xl bg-apice-800/10 -z-0"
                 aria-hidden="true"
               />
-              <div className="relative z-10 overflow-hidden rounded-[1.75rem] bg-white shadow-[0_20px_50px_rgba(26,31,22,0.09)] border border-apice-800/10">
+              <div className="relative z-10 overflow-hidden rounded-[1.75rem] bg-white shadow-[0_20px_50px_rgba(17,20,23,0.09)] border border-apice-800/10">
                 <div className="aspect-[3/4] w-full overflow-hidden">
                   <img
                     src="./images/about-studio.jpg"
@@ -94,7 +94,7 @@ export function About() {
                 const Icon = item.icon;
                 return (
                   <Reveal key={item.title} delay={idx * 0.05}>
-                    <div className="group h-full rounded-2xl bg-white p-5 border border-apice-800/8 shadow-[0_4px_20px_rgba(26,31,22,0.03)] transition-all duration-300 hover:border-apice-800/20 hover:shadow-[0_12px_30px_rgba(37,60,6,0.07)]">
+                    <div className="group h-full rounded-2xl bg-white p-5 border border-apice-800/8 shadow-[0_4px_20px_rgba(17,20,23,0.03)] transition-all duration-300 hover:border-apice-800/20 hover:shadow-[0_12px_30px_rgba(17,20,23,0.07)]">
                       <div className="flex items-start gap-3.5">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-apice-50 text-apice-800 transition-colors duration-300 group-hover:bg-apice-800 group-hover:text-white">
                           <Icon className="w-5 h-5" />

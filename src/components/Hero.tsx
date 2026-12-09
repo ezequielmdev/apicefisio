@@ -52,7 +52,7 @@ export function Hero() {
               className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] xl:text-[3.65rem] font-extrabold text-ink leading-[1.08] tracking-tight"
             >
               Movimento é qualidade de vida.{' '}
-              <span className="text-apice-800">
+              <span className="text-apice-600">
                 Seu próximo passo começa aqui.
               </span>
             </motion.h1>
@@ -79,7 +79,7 @@ export function Hero() {
                 href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-apice-800 px-7 py-4 text-base font-semibold text-white shadow-[0_14px_30px_rgba(37,60,6,0.24)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(37,60,6,0.3)]"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-apice-800 px-7 py-4 text-base font-semibold text-white shadow-[0_14px_30px_rgba(17,20,23,0.24)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(17,20,23,0.3)]"
               >
                 <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span>Agende sua avaliação</span>
@@ -126,7 +126,7 @@ export function Hero() {
               aria-hidden="true"
             />
 
-            <div className="relative rounded-[1.75rem] overflow-hidden shadow-[0_24px_60px_rgba(26,31,22,0.12)] border border-white">
+            <div className="relative rounded-[1.75rem] overflow-hidden shadow-[0_24px_60px_rgba(17,20,23,0.12)] border border-white">
               <div className="aspect-[16/11] sm:aspect-[16/11] lg:aspect-[5/4] w-full overflow-hidden bg-surface">
                 <img
                   src="./images/hero-studio.jpg"

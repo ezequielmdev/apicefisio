@@ -50,7 +50,7 @@ export function Header() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgba(26,31,22,0.06)] border-b border-apice-800/8 py-2.5'
+          ? 'bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgba(17,20,23,0.06)] border-b border-apice-800/8 py-2.5'
           : 'bg-white/85 backdrop-blur-sm border-b border-transparent py-4'
       }`}
     >
@@ -100,7 +100,7 @@ export function Header() {
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-apice-800 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(37,60,6,0.22)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(37,60,6,0.28)] active:translate-y-0"
+              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-apice-800 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(17,20,23,0.22)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(17,20,23,0.28)] active:translate-y-0"
             >
               <WhatsAppIcon className="w-4 h-4 shrink-0" />
               <span>Agende sua avaliação</span>
