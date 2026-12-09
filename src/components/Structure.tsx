@@ -1,0 +1,264 @@
+import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { STRUCTURE_PHOTOS } from '../data/structure';
+import { SITE_CONFIG, getBookingUrl } from '../data/siteConfig';
+import { SectionHeader } from './ui/SectionHeader';
+import { Reveal } from './ui/Reveal';
+import { WhatsAppIcon } from './icons/WhatsAppIcon';
+
+export function Structure() {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const closeLightbox = useCallback(() => setActiveIndex(null), []);
+
+  const showPrev = useCallback(() => {
+    setActiveIndex((prev) =>
+      prev === null
+        ? null
+        : (prev - 1 + STRUCTURE_PHOTOS.length) % STRUCTURE_PHOTOS.length
+    );
+  }, []);
+
+  const showNext = useCallback(() => {
+    setActiveIndex((prev) =>
+      prev === null ? null : (prev + 1) % STRUCTURE_PHOTOS.length
+    );
+  }, []);
+
+  useEffect(() => {
+    if (activeIndex === null) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowLeft') showPrev();
+      if (event.key === 'ArrowRight') showNext();
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeIndex, closeLightbox, showNext, showPrev]);
+
+  const activePhoto =
+    activeIndex !== null ? STRUCTURE_PHOTOS[activeIndex] : null;
+
+  return (
+    <section id="estrutura" className="bg-surface py-20 sm:py-24 lg:py-28">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <SectionHeader
+            eyebrow="Nossa Estrutura"
+            title="Um espaço planejado para o seu conforto e evolução."
+            description="Cada ambiente da Ápice foi idealizado para unir organização, luminosidade e funcionalidade — oferecendo uma experiência acolhedora da recepção à área de exercícios."
+          />
+
+          <Reveal delay={0.1} className="shrink-0">
+            <a
+              href={getBookingUrl(SITE_CONFIG.whatsappMessages.scheduling)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-apice-800/20 bg-white px-5 py-3 text-sm font-semibold text-apice-800 hover:bg-apice-800 hover:text-white transition-all duration-200 shadow-sm"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+              <span>Agende uma visita</span>
+            </a>
+          </Reveal>
+        </div>
+
+        {/* Galeria Editorial Assimétrica (6 espaços) */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-6">
+          {STRUCTURE_PHOTOS.map((photo, index) => {
+            // Layout editorial balanceado no desktop:
+            // Linha 1: 7 colunas + 5 colunas
+            // Linha 2: 5 colunas + 7 colunas
+            // Linha 3: 6 colunas + 6 colunas
+            const colSpanClass =
+              index === 0
+                ? 'lg:col-span-7'
+                : index === 1
+                  ? 'lg:col-span-5'
+                  : index === 2
+                    ? 'lg:col-span-5'
+                    : index === 3
+                      ? 'lg:col-span-7'
+                      : 'lg:col-span-6';
+
+            return (
+              <Reveal
+                key={photo.id}
+                delay={(index % 3) * 0.06}
+                className={colSpanClass}
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={`Ampliar foto: ${photo.title}`}
+                  className="group relative block w-full overflow-hidden rounded-[1.5rem] bg-white text-left shadow-[0_10px_30px_rgba(26,31,22,0.06)] border border-apice-800/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-apice-800 cursor-pointer"
+                >
+                  <div className="aspect-[16/11] sm:aspect-[16/10] w-full overflow-hidden bg-apice-50">
+                    <img
+                      src={photo.image}
+                      alt={photo.imageAlt}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+
+                  {/* Overlay elegante */}
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-apice-950/80 via-apice-950/20 to-transparent transition-opacity duration-300 group-hover:from-apice-950/85"
+                    aria-hidden="true"
+                  />
+
+                  {/* Botão de ampliar */}
+                  <div className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-apice-800 backdrop-blur-sm opacity-90 shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-apice-800 group-hover:text-white">
+                    <Expand className="w-4 h-4" />
+                  </div>
+
+                  {/* Legenda */}
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                    <span className="inline-block rounded-full bg-white/18 backdrop-blur-md border border-white/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-apice-100">
+                      {photo.tag}
+                    </span>
+                    <h3 className="mt-2 font-display text-xl sm:text-2xl font-bold text-white leading-tight">
+                      {photo.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-white/80 line-clamp-2 max-w-xl">
+                      {photo.description}
+                    </p>
+                  </div>
+                </button>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        <p className="mt-6 text-center text-xs text-muted">
+          Clique em qualquer imagem para ampliar a visualização. Imagens
+          ilustrativas preparadas para fácil substituição pelas fotografias
+          oficiais do estúdio.
+        </p>
+      </div>
+
+      {/* Lightbox Modal Interativo */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activePhoto && activeIndex !== null && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label={`Visualização ampliada: ${activePhoto.title}`}
+                onClick={closeLightbox}
+                className="fixed inset-0 z-[95] flex items-center justify-center bg-apice-950/92 backdrop-blur-md p-4 sm:p-6"
+              >
+            {/* Botão Fechar */}
+            <button
+              type="button"
+              onClick={closeLightbox}
+              aria-label="Fechar visualização"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/12 text-white border border-white/20 hover:bg-white hover:text-apice-950 transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Navegação Anterior */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                showPrev();
+              }}
+              aria-label="Imagem anterior"
+              className="hidden sm:flex absolute left-4 lg:left-8 z-20 h-12 w-12 items-center justify-center rounded-full bg-white/12 text-white border border-white/20 hover:bg-white hover:text-apice-950 transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+
+            {/* Navegação Próxima */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                showNext();
+              }}
+              aria-label="Próxima imagem"
+              className="hidden sm:flex absolute right-4 lg:right-8 z-20 h-12 w-12 items-center justify-center rounded-full bg-white/12 text-white border border-white/20 hover:bg-white hover:text-apice-950 transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+
+            <motion.div
+              key={activePhoto.id}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl overflow-hidden rounded-3xl bg-apice-950 border border-white/15 shadow-2xl"
+            >
+              <div className="max-h-[70vh] w-full overflow-hidden bg-black/40 flex items-center justify-center">
+                <img
+                  src={activePhoto.image}
+                  alt={activePhoto.imageAlt}
+                  className="max-h-[70vh] w-full object-contain"
+                />
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 bg-apice-900/95">
+                <div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-apice-200">
+                      {activePhoto.tag}
+                    </span>
+                    <span className="text-xs text-white/40">•</span>
+                    <span className="text-xs text-white/60">
+                      {activeIndex + 1} de {STRUCTURE_PHOTOS.length}
+                    </span>
+                  </div>
+                  <h3 className="mt-1 font-display text-lg sm:text-xl font-bold text-white">
+                    {activePhoto.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-white/75 max-w-2xl">
+                    {activePhoto.description}
+                  </p>
+                </div>
+
+                {/* Controles mobile */}
+                <div className="flex sm:hidden items-center justify-between pt-2 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={showPrev}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    Anterior
+                  </button>
+                  <button
+                    type="button"
+                    onClick={showNext}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white"
+                  >
+                    Próxima
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
+    </section>
+  );
+}

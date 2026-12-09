@@ -1,0 +1,133 @@
+import {
+  Activity,
+  Compass,
+  HeartPulse,
+  ShieldCheck,
+  Target,
+  UserCheck,
+} from 'lucide-react';
+import { SITE_CONFIG, getBookingUrl } from '../data/siteConfig';
+import { Reveal } from './ui/Reveal';
+import { SectionHeader } from './ui/SectionHeader';
+import { WhatsAppIcon } from './icons/WhatsAppIcon';
+
+const ABOUT_HIGHLIGHTS = [
+  {
+    icon: UserCheck,
+    title: 'Cuidado individualizado',
+    text: 'Cada atendimento é conduzido a partir da escuta e da avaliação real das suas necessidades.',
+  },
+  {
+    icon: Activity,
+    title: 'Fisioterapia funcional',
+    text: 'Integração entre raciocínio clínico e movimento ativo para resultados consistentes.',
+  },
+  {
+    icon: HeartPulse,
+    title: 'Movimento e qualidade de vida',
+    text: 'Construção de autonomia e bem-estar para o corpo responder melhor ao seu dia a dia.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Prevenção e recuperação',
+    text: 'Estratégias seguras tanto para reabilitação quanto para prevenção de novas sobrecargas.',
+  },
+  {
+    icon: Compass,
+    title: 'Acompanhamento profissional',
+    text: 'Orientação constante na execução dos exercícios e ajustes conforme o seu progresso.',
+  },
+  {
+    icon: Target,
+    title: 'Evolução no seu ritmo',
+    text: 'Planejamento respeitando a rotina, os limites e os objetivos individuais de cada pessoa.',
+  },
+];
+
+export function About() {
+  const bookingUrl = getBookingUrl(SITE_CONFIG.whatsappMessages.hero);
+
+  return (
+    <section id="sobre" className="relative bg-surface py-20 sm:py-24 lg:py-28">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Imagem Editorial do Estúdio */}
+          <Reveal className="lg:col-span-5 order-2 lg:order-1">
+            <div className="relative">
+              <div
+                className="absolute -top-4 -left-4 h-24 w-24 rounded-2xl bg-apice-800/10 -z-0"
+                aria-hidden="true"
+              />
+              <div className="relative z-10 overflow-hidden rounded-[1.75rem] bg-white shadow-[0_20px_50px_rgba(26,31,22,0.09)] border border-apice-800/10">
+                <div className="aspect-[3/4] w-full overflow-hidden">
+                  <img
+                    src="./images/about-studio.jpg"
+                    alt="Atendimento individualizado de fisioterapia funcional na Ápice"
+                    loading="lazy"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </div>
+              </div>
+
+              {/* Selo editorial minimalista */}
+              <div className="relative z-20 -mt-10 ml-6 mr-6 sm:ml-auto sm:mr-6 sm:max-w-[270px] rounded-2xl bg-apice-800 p-5 text-white shadow-xl">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-apice-200">
+                  Propósito Ápice
+                </p>
+                <p className="mt-1.5 font-display text-base font-semibold leading-snug">
+                  Unir ciência do movimento, cuidado humano e evolução contínua.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Texto Institucional & Pilares */}
+          <div className="lg:col-span-7 order-1 lg:order-2">
+            <SectionHeader
+              eyebrow="Sobre a Ápice"
+              title="Mais do que tratar, queremos transformar sua relação com o movimento."
+              description="A Ápice Fisioterapia Funcional nasce com a proposta de oferecer um cuidado atento, moderno e verdadeiramente personalizado — conectando prevenção, recuperação e qualidade de vida em um ambiente preparado para você evoluir com segurança."
+            />
+
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {ABOUT_HIGHLIGHTS.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <Reveal key={item.title} delay={idx * 0.05}>
+                    <div className="group h-full rounded-2xl bg-white p-5 border border-apice-800/8 shadow-[0_4px_20px_rgba(26,31,22,0.03)] transition-all duration-300 hover:border-apice-800/20 hover:shadow-[0_12px_30px_rgba(37,60,6,0.07)]">
+                      <div className="flex items-start gap-3.5">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-apice-50 text-apice-800 transition-colors duration-300 group-hover:bg-apice-800 group-hover:text-white">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h3 className="font-display text-base font-bold text-ink">
+                            {item.title}
+                          </h3>
+                          <p className="mt-1 text-sm text-muted leading-relaxed">
+                            {item.text}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+
+            <Reveal delay={0.2} className="mt-8">
+              <a
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-full bg-apice-800 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>Conversar com a equipe da Ápice</span>
+              </a>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,333 @@
+import { useState, type FormEvent } from 'react';
+import {
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  MapPin,
+  Phone,
+  Send,
+} from 'lucide-react';
+import {
+  SITE_CONFIG,
+  getGoogleMapsEmbedUrl,
+  getGoogleMapsUrl,
+  getWhatsAppUrl,
+} from '../data/siteConfig';
+import { SectionHeader } from './ui/SectionHeader';
+import { Reveal } from './ui/Reveal';
+import { WhatsAppIcon } from './icons/WhatsAppIcon';
+
+const INTEREST_OPTIONS = [
+  'Agendar avaliação inicial',
+  'Fisioterapia Funcional',
+  'Treinamento Funcional',
+  'Reabilitação Física',
+  'Informações gerais',
+];
+
+export function Contact() {
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [interest, setInterest] = useState(INTEREST_OPTIONS[0]);
+  const [message, setMessage] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const lines = [
+      'Olá! Encontrei o site da Ápice Fisioterapia Funcional e gostaria de conversar:',
+      '',
+      `*Nome:* ${name.trim()}`,
+      phone.trim() ? `*Telefone/WhatsApp:* ${phone.trim()}` : '',
+      `*Assunto:* ${interest}`,
+      message.trim() ? `*Mensagem:* ${message.trim()}` : '',
+    ].filter((line, index, arr) => line !== '' || (index > 0 && arr[index - 1] !== ''));
+
+    const url = getWhatsAppUrl(lines.join('\n'));
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setSubmitted(true);
+  };
+
+  const mapsUrl = getGoogleMapsUrl();
+  const mapsEmbedUrl = getGoogleMapsEmbedUrl();
+  const whatsappContactUrl = getWhatsAppUrl(SITE_CONFIG.whatsappMessages.contact);
+
+  return (
+    <section id="contato" className="bg-white py-20 sm:py-24 lg:py-28">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          eyebrow="Localização e Contato"
+          title="Estamos prontos para receber você."
+          description="Entre em contato pelo WhatsApp, envie sua mensagem pelo formulário ou veja como chegar à Ápice Fisioterapia Funcional."
+        />
+
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          {/* Coluna Esquerda: Informações Oficiais + Mapa */}
+          <div className="lg:col-span-6 flex flex-col gap-6">
+            <Reveal>
+              <div className="rounded-[1.75rem] bg-surface p-6 sm:p-8 border border-apice-800/10 space-y-6">
+                {/* Endereço */}
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-apice-800 text-white">
+                    <MapPin className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-apice-700">
+                      Endereço
+                    </p>
+                    <p className="mt-1 font-display text-lg font-bold text-ink">
+                      {SITE_CONFIG.address.street}
+                    </p>
+                    {SITE_CONFIG.address.complement && (
+                      <p className="text-sm text-muted">
+                        {SITE_CONFIG.address.complement}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* WhatsApp */}
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-apice-800 text-white">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-apice-700">
+                      WhatsApp Oficial
+                    </p>
+                    <a
+                      href={whatsappContactUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-block font-display text-lg font-bold text-ink hover:text-apice-800 transition-colors"
+                    >
+                      {SITE_CONFIG.whatsapp.display}
+                    </a>
+                    <p className="text-sm text-muted">
+                      Agendamentos e informações direto com nossa equipe.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Horários (sem inventar) */}
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-apice-50 text-apice-800 border border-apice-800/15">
+                    <Clock className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-apice-700">
+                      Atendimento
+                    </p>
+                    {SITE_CONFIG.businessHours.confirmed &&
+                    SITE_CONFIG.businessHours.schedule.length > 0 ? (
+                      <ul className="mt-1 space-y-1 text-sm text-ink">
+                        {SITE_CONFIG.businessHours.schedule.map((row) => (
+                          <li key={row.days}>
+                            <strong className="font-semibold">{row.days}:</strong>{' '}
+                            {row.hours}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="mt-1 text-sm text-muted leading-relaxed">
+                        {SITE_CONFIG.businessHours.note}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Botões rápidos */}
+                <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={whatsappContactUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-apice-800 px-5 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-apice-900 transition-colors"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                    <span>Conversar pelo WhatsApp</span>
+                  </a>
+
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-apice-800/20 bg-white px-5 py-3.5 text-sm font-semibold text-apice-800 hover:bg-apice-50 transition-colors"
+                  >
+                    <span>Abrir no Google Maps</span>
+                    <ExternalLink className="w-4 h-4 shrink-0" />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Mapa Interativo Google Maps */}
+            <Reveal delay={0.1}>
+              <div className="relative z-0 isolate overflow-hidden rounded-[1.75rem] border border-apice-800/12 bg-surface shadow-[0_10px_30px_rgba(26,31,22,0.05)]">
+                <div className="flex items-center justify-between gap-3 px-5 py-3 bg-white border-b border-apice-800/10">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-apice-800">
+                    <MapPin className="w-3.5 h-3.5 shrink-0" />
+                    <span>{SITE_CONFIG.address.street}</span>
+                  </div>
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-apice-700 hover:text-apice-900 transition-colors"
+                  >
+                    <span>Ver rota</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+                <iframe
+                  title={`Mapa de localização — ${SITE_CONFIG.brandName}, ${SITE_CONFIG.address.street}`}
+                  src={mapsEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="block h-[270px] sm:h-[290px] w-full border-0 bg-apice-50"
+                />
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Coluna Direita: Formulário de Contato Integrado ao WhatsApp */}
+          <Reveal delay={0.12} className="lg:col-span-6">
+            <div className="h-full rounded-[1.75rem] bg-white p-6 sm:p-8 lg:p-10 border border-apice-800/12 shadow-[0_16px_44px_rgba(26,31,22,0.06)]">
+              <h3 className="font-display text-2xl font-bold text-ink">
+                Envie uma mensagem
+              </h3>
+              <p className="mt-2 text-sm sm:text-base text-muted leading-relaxed">
+                Preencha os campos abaixo e sua mensagem será enviada diretamente
+                para o WhatsApp oficial da Ápice, agilizando o seu atendimento.
+              </p>
+
+              <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-sm font-semibold text-ink mb-2"
+                  >
+                    Nome completo *
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (submitted) setSubmitted(false);
+                    }}
+                    placeholder="Como podemos chamar você?"
+                    className="w-full rounded-xl border border-apice-800/15 bg-surface/60 px-4 py-3.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-apice-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-apice-800/15"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="contact-phone"
+                      className="block text-sm font-semibold text-ink mb-2"
+                    >
+                      Telefone / WhatsApp *
+                    </label>
+                    <input
+                      id="contact-phone"
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        if (submitted) setSubmitted(false);
+                      }}
+                      placeholder="(51) 99999-9999"
+                      className="w-full rounded-xl border border-apice-800/15 bg-surface/60 px-4 py-3.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-apice-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-apice-800/15"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-interest"
+                      className="block text-sm font-semibold text-ink mb-2"
+                    >
+                      Assunto
+                    </label>
+                    <select
+                      id="contact-interest"
+                      value={interest}
+                      onChange={(e) => setInterest(e.target.value)}
+                      className="w-full rounded-xl border border-apice-800/15 bg-surface/60 px-4 py-3.5 text-sm text-ink transition-colors focus:border-apice-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-apice-800/15"
+                    >
+                      {INTEREST_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-sm font-semibold text-ink mb-2"
+                  >
+                    Mensagem (opcional)
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={4}
+                    value={message}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      if (submitted) setSubmitted(false);
+                    }}
+                    placeholder="Conte brevemente seu objetivo ou dúvida..."
+                    className="w-full resize-none rounded-xl border border-apice-800/15 bg-surface/60 px-4 py-3.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-apice-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-apice-800/15"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-apice-800 px-6 py-4 text-sm sm:text-base font-semibold text-white shadow-[0_12px_28px_rgba(37,60,6,0.22)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>Enviar mensagem pelo WhatsApp</span>
+                </button>
+
+                {submitted && (
+                  <div
+                    role="status"
+                    className="flex items-start gap-2.5 rounded-xl bg-apice-50 border border-apice-800/20 p-3.5 text-xs sm:text-sm text-apice-900"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-apice-800 shrink-0 mt-0.5" />
+                    <span>
+                      Conversa pronta! Caso o WhatsApp não tenha aberto
+                      automaticamente,{' '}
+                      <a
+                        href={whatsappContactUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold underline"
+                      >
+                        clique aqui para abrir agora
+                      </a>
+                      .
+                    </span>
+                  </div>
+                )}
+
+                <p className="text-xs text-muted leading-relaxed">
+                  Ao enviar, você será direcionado(a) para o aplicativo ou versão
+                  web do WhatsApp com sua mensagem preenchida. Nenhum dado é
+                  armazenado em servidores externos.
+                </p>
+              </form>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
