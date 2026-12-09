@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { MapPin, ShieldCheck } from 'lucide-react';
 import {
   NAV_ITEMS,
@@ -30,6 +31,7 @@ const SOCIAL_BRAND_STYLES = {
 
 export function Footer() {
   const { openLegalModal, openPreferences } = useLgpd();
+  const [pendingNetwork, setPendingNetwork] = useState<string | null>(null);
   const currentYear = new Date().getFullYear();
 
   return (
@@ -158,20 +160,45 @@ export function Footer() {
                 }
 
                 return (
-                  <span
+                  <button
                     key={network.id}
-                    title={`${network.label} (em breve)`}
-                    aria-label={`${network.label} (em breve)`}
-                    className={`flex h-10 w-10 items-center justify-center rounded-xl opacity-90 cursor-default ${brandStyle}`}
+                    type="button"
+                    onClick={() =>
+                      setPendingNetwork((prev) =>
+                        prev === network.label ? null : network.label
+                      )
+                    }
+                    title={`Abrir ${network.label}`}
+                    aria-label={`${network.label} — perfil oficial em configuração`}
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${brandStyle}`}
                   >
                     <Icon className="w-4 h-4" />
-                  </span>
+                  </button>
                 );
               })}
             </div>
-            <p className="mt-3 text-xs text-white/45 leading-relaxed">
-              Canais sociais prontos para vinculação dos perfis oficiais.
-            </p>
+            {pendingNetwork ? (
+              <p
+                role="status"
+                className="mt-3 rounded-xl bg-white/[0.08] border border-white/15 px-3 py-2 text-xs text-white/85 leading-relaxed"
+              >
+                O perfil oficial do <strong>{pendingNetwork}</strong> ainda está
+                sendo vinculado. Enquanto isso, fale conosco pelo{' '}
+                <a
+                  href={getWhatsAppUrl(SITE_CONFIG.whatsappMessages.contact)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#25D366] underline underline-offset-2"
+                >
+                  WhatsApp
+                </a>
+                .
+              </p>
+            ) : (
+              <p className="mt-3 text-xs text-white/55 leading-relaxed">
+                Clique nos canais acima ou fale direto pelo WhatsApp.
+              </p>
+            )}
           </div>
         </div>
 
