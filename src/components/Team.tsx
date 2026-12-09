@@ -33,12 +33,23 @@ export function Team() {
               <Reveal key={member.id} delay={index * 0.08}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white border border-apice-800/12 shadow-[0_10px_34px_rgba(17,20,23,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-apice-800/25 hover:shadow-[0_22px_48px_rgba(17,20,23,0.1)]">
                   {/* Foto Profissional em Destaque */}
-                  <div className="relative aspect-[4/4.4] w-full overflow-hidden bg-surface">
+                  <div
+                    className="relative aspect-[4/4.4] w-full overflow-hidden bg-surface"
+                    style={
+                      member.photoBg
+                        ? { backgroundColor: member.photoBg }
+                        : undefined
+                    }
+                  >
                     <img
                       src={member.photo}
                       alt={member.photoAlt}
                       loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                      className={`h-full w-full transition-transform duration-700 group-hover:scale-[1.04] ${
+                        member.photoFit === 'contain'
+                          ? 'object-contain object-center'
+                          : 'object-cover object-top'
+                      }`}
                     />
                     <div
                       className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-apice-950/35 to-transparent"
