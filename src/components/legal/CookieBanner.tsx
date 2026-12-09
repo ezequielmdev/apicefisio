@@ -213,34 +213,34 @@ export function CookieBanner() {
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-apice-800/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    closePreferences();
-                    openLegalModal('privacy');
-                  }}
-                  className="text-xs font-semibold text-apice-700 hover:text-apice-950 underline underline-offset-2 text-left cursor-pointer"
-                >
-                  Ver Política de Privacidade completa
-                </button>
-
-                <div className="flex items-center gap-2">
+              <div className="mt-6 pt-4 border-t border-apice-800/10 flex flex-col gap-3.5">
+                <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5">
                   <button
                     type="button"
                     onClick={acceptEssentialOnly}
-                    className="flex-1 sm:flex-none rounded-full border border-apice-800/20 px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface transition-colors cursor-pointer"
+                    className="rounded-full border border-apice-800/20 bg-white px-5 py-2.5 text-xs font-semibold text-ink hover:bg-surface transition-colors whitespace-nowrap cursor-pointer"
                   >
                     Apenas essenciais
                   </button>
                   <button
                     type="button"
                     onClick={() => savePreferences(externalToggle)}
-                    className="flex-1 sm:flex-none rounded-full bg-apice-800 px-5 py-2.5 text-xs font-semibold text-white hover:bg-apice-950 transition-colors cursor-pointer"
+                    className="rounded-full bg-apice-800 px-5 py-2.5 text-xs font-semibold text-white hover:bg-apice-950 transition-colors whitespace-nowrap cursor-pointer"
                   >
                     Salvar preferências
                   </button>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    closePreferences();
+                    openLegalModal('privacy');
+                  }}
+                  className="text-xs font-semibold text-apice-700 hover:text-apice-950 underline underline-offset-2 text-center sm:text-left self-center sm:self-start cursor-pointer"
+                >
+                  Ver Política de Privacidade completa
+                </button>
               </div>
             </motion.div>
           </motion.div>
