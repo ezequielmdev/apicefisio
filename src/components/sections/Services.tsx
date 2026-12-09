@@ -60,10 +60,10 @@ export function Services() {
           </Reveal>
         </div>
 
-        {/* Grid de Cards de Especialidades */}
+        {/* Grid de Cards de Especialidades (2 colunas compactas no mobile, 4 no desktop) */}
         <motion.div
           layout
-          className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="mt-10 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6"
         >
           <AnimatePresence mode="popLayout">
             {filteredServices.map((service) => {
@@ -79,11 +79,12 @@ export function Services() {
                   className="group flex flex-col overflow-hidden rounded-2xl bg-white border border-apice-800/10 shadow-[0_6px_24px_rgba(17,20,23,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-apice-800/25 hover:shadow-[0_18px_40px_rgba(17,20,23,0.1)]"
                 >
                   {/* Imagem do Serviço */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface">
+                  <div className="relative aspect-[4/3.2] sm:aspect-[4/3] w-full overflow-hidden bg-surface">
                     <img
                       src={service.image}
                       alt={service.imageAlt}
                       loading="lazy"
+                      draggable={false}
                       className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
                     <div
@@ -91,33 +92,33 @@ export function Services() {
                       aria-hidden="true"
                     />
                     {/* Tag sutil */}
-                    <span className="absolute top-3.5 left-3.5 inline-flex items-center rounded-full bg-white/92 backdrop-blur-sm px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-apice-800 shadow-sm">
+                    <span className="absolute top-2 left-2 sm:top-3.5 sm:left-3.5 inline-flex items-center rounded-full bg-white/92 backdrop-blur-sm px-2 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider text-apice-800 shadow-sm">
                       {service.category}
                     </span>
                   </div>
 
                   {/* Conteúdo */}
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <h3 className="font-display text-lg font-bold text-ink leading-snug group-hover:text-apice-800 transition-colors">
+                  <div className="flex flex-1 flex-col p-3 sm:p-5 lg:p-6">
+                    <h3 className="font-display text-sm sm:text-base lg:text-lg font-bold text-ink leading-snug group-hover:text-apice-800 transition-colors">
                       {service.title}
                     </h3>
 
-                    <p className="mt-2.5 flex-1 text-sm text-muted leading-relaxed">
+                    <p className="mt-1.5 sm:mt-2.5 flex-1 text-xs sm:text-sm text-muted leading-relaxed line-clamp-3 sm:line-clamp-none">
                       {service.description}
                     </p>
 
-                    <div className="mt-5 pt-4 border-t border-apice-800/8">
+                    <div className="mt-3 sm:mt-5 pt-3 sm:pt-4 border-t border-apice-800/8">
                       <a
                         href={serviceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-between gap-2 rounded-xl bg-apice-50 px-4 py-2.5 text-sm font-semibold text-apice-800 transition-all duration-200 hover:bg-apice-800 hover:text-white"
+                        className="inline-flex w-full items-center justify-between gap-1.5 sm:gap-2 rounded-xl bg-apice-50 px-2.5 py-2 sm:px-4 sm:py-2.5 text-[11px] sm:text-sm font-semibold text-apice-800 transition-all duration-200 hover:bg-apice-800 hover:text-white"
                       >
-                        <span className="inline-flex items-center gap-2">
-                          <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                          <span>{service.ctaLabel}</span>
+                        <span className="inline-flex items-center gap-1.5 sm:gap-2 truncate">
+                          <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                          <span className="truncate">{service.ctaLabel}</span>
                         </span>
-                        <ArrowUpRight className="w-4 h-4 shrink-0" />
+                        <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 hidden sm:block" />
                       </a>
                     </div>
                   </div>

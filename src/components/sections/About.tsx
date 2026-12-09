@@ -89,21 +89,21 @@ export function About() {
               description="A Ápice Fisioterapia Funcional nasce com a proposta de oferecer um cuidado atento, moderno e verdadeiramente personalizado — conectando prevenção, recuperação e qualidade de vida em um ambiente preparado para você evoluir com segurança."
             />
 
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
               {ABOUT_HIGHLIGHTS.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <Reveal key={item.title} delay={idx * 0.05}>
-                    <div className="group h-full rounded-2xl bg-white p-5 border border-apice-800/8 shadow-[0_4px_20px_rgba(17,20,23,0.03)] transition-all duration-300 hover:border-apice-800/20 hover:shadow-[0_12px_30px_rgba(17,20,23,0.07)]">
-                      <div className="flex items-start gap-3.5">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-apice-50 text-apice-800 transition-colors duration-300 group-hover:bg-apice-800 group-hover:text-white">
-                          <Icon className="w-5 h-5" />
+                    <div className="group h-full rounded-2xl bg-white p-3.5 sm:p-5 border border-apice-800/8 shadow-[0_4px_20px_rgba(17,20,23,0.03)] transition-all duration-300 hover:border-apice-800/20 hover:shadow-[0_12px_30px_rgba(17,20,23,0.07)]">
+                      <div className="flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
+                        <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-apice-50 text-apice-800 transition-colors duration-300 group-hover:bg-apice-800 group-hover:text-white">
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                         </div>
                         <div>
-                          <h3 className="font-display text-base font-bold text-ink">
+                          <h3 className="font-display text-sm sm:text-base font-bold text-ink leading-snug">
                             {item.title}
                           </h3>
-                          <p className="mt-1 text-sm text-muted leading-relaxed">
+                          <p className="mt-1 text-xs sm:text-sm text-muted leading-relaxed">
                             {item.text}
                           </p>
                         </div>

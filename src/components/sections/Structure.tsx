@@ -70,8 +70,8 @@ export function Structure() {
           </Reveal>
         </div>
 
-        {/* Galeria Editorial Assimétrica (6 espaços) */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-6">
+        {/* Galeria Editorial Assimétrica (2 quadradinhos por linha no mobile, bento no desktop) */}
+        <div className="mt-10 sm:mt-12 grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-6">
           {STRUCTURE_PHOTOS.map((photo, index) => {
             // Layout editorial balanceado no desktop:
             // Linha 1: 7 colunas + 5 colunas
@@ -98,37 +98,38 @@ export function Structure() {
                   type="button"
                   onClick={() => setActiveIndex(index)}
                   aria-label={`Ampliar foto: ${photo.title}`}
-                  className="group relative block w-full overflow-hidden rounded-[1.5rem] bg-white text-left shadow-[0_10px_30px_rgba(17,20,23,0.06)] border border-apice-800/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-apice-800 cursor-pointer"
+                  className="group relative block w-full overflow-hidden rounded-2xl sm:rounded-[1.5rem] bg-white text-left shadow-[0_10px_30px_rgba(17,20,23,0.06)] border border-apice-800/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-apice-800 cursor-pointer"
                 >
-                  <div className="aspect-[16/11] sm:aspect-[16/10] w-full overflow-hidden bg-apice-50">
+                  <div className="aspect-square sm:aspect-[16/10] w-full overflow-hidden bg-apice-50">
                     <img
                       src={photo.image}
                       alt={photo.imageAlt}
                       loading="lazy"
+                      draggable={false}
                       className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
 
                   {/* Overlay elegante */}
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-apice-950/80 via-apice-950/20 to-transparent transition-opacity duration-300 group-hover:from-apice-950/85"
+                    className="absolute inset-0 bg-gradient-to-t from-apice-950/85 via-apice-950/25 to-transparent transition-opacity duration-300 group-hover:from-apice-950/90"
                     aria-hidden="true"
                   />
 
                   {/* Botão de ampliar */}
-                  <div className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-apice-800 backdrop-blur-sm opacity-90 shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-apice-800 group-hover:text-white">
-                    <Expand className="w-4 h-4" />
+                  <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white/90 text-apice-800 backdrop-blur-sm opacity-90 shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-apice-800 group-hover:text-white">
+                    <Expand className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </div>
 
                   {/* Legenda */}
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                    <span className="inline-block rounded-full bg-white/18 backdrop-blur-md border border-white/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-apice-100">
+                  <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5 lg:p-6">
+                    <span className="inline-block rounded-full bg-white/18 backdrop-blur-md border border-white/20 px-2 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider text-apice-100">
                       {photo.tag}
                     </span>
-                    <h3 className="mt-2 font-display text-xl sm:text-2xl font-bold text-white leading-tight">
+                    <h3 className="mt-1.5 sm:mt-2 font-display text-sm sm:text-xl lg:text-2xl font-bold text-white leading-tight">
                       {photo.title}
                     </h3>
-                    <p className="mt-1.5 text-sm text-white/80 line-clamp-2 max-w-xl">
+                    <p className="hidden sm:line-clamp-2 mt-1.5 text-sm text-white/80 max-w-xl">
                       {photo.description}
                     </p>
                   </div>
