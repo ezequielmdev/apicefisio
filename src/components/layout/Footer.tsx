@@ -19,6 +19,15 @@ const SOCIAL_ICONS = {
   linkedin: LinkedInIcon,
 } as const;
 
+const SOCIAL_BRAND_STYLES = {
+  instagram:
+    'bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-[0_6px_16px_rgba(221,42,123,0.32)]',
+  facebook:
+    'bg-[#1877F2] text-white shadow-[0_6px_16px_rgba(24,119,242,0.32)]',
+  linkedin:
+    'bg-[#0A66C2] text-white shadow-[0_6px_16px_rgba(10,102,194,0.32)]',
+} as const;
+
 export function Footer() {
   const { openLegalModal, openPreferences } = useLgpd();
   const currentYear = new Date().getFullYear();
@@ -128,8 +137,9 @@ export function Footer() {
             </h3>
             <div className="mt-5 flex flex-wrap gap-2.5">
               {SITE_CONFIG.social.map((network) => {
-                const Icon =
-                  SOCIAL_ICONS[network.id as keyof typeof SOCIAL_ICONS];
+                const key = network.id as keyof typeof SOCIAL_ICONS;
+                const Icon = SOCIAL_ICONS[key];
+                const brandStyle = SOCIAL_BRAND_STYLES[key];
                 const hasUrl = Boolean(network.url.trim());
 
                 if (hasUrl) {
@@ -140,7 +150,7 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={network.label}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 border border-white/15 text-white hover:bg-apice-700 hover:border-apice-500 transition-colors"
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-200 hover:scale-105 ${brandStyle}`}
                     >
                       <Icon className="w-4 h-4" />
                     </a>
@@ -152,7 +162,7 @@ export function Footer() {
                     key={network.id}
                     title={`${network.label} (em breve)`}
                     aria-label={`${network.label} (em breve)`}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.05] border border-white/10 text-white/45 cursor-default"
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl opacity-90 cursor-default ${brandStyle}`}
                   >
                     <Icon className="w-4 h-4" />
                   </span>
