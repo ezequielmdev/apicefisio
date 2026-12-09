@@ -119,7 +119,7 @@ export function About() {
                 href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full bg-apice-800 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#1EB858] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(37,211,102,0.28)] transition-all duration-200 hover:bg-[#179E4A] hover:-translate-y-0.5"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 <span>Conversar com a equipe da Ápice</span>

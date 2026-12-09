@@ -112,7 +112,7 @@ export function Services() {
                         href={serviceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-between gap-1.5 sm:gap-2 rounded-xl bg-apice-50 px-2.5 py-2 sm:px-4 sm:py-2.5 text-[11px] sm:text-sm font-semibold text-apice-800 transition-all duration-200 hover:bg-apice-800 hover:text-white"
+                        className="inline-flex w-full items-center justify-between gap-1.5 sm:gap-2 rounded-xl bg-[#E9FBF0] border border-[#25D366]/25 px-2.5 py-2 sm:px-4 sm:py-2.5 text-[11px] sm:text-sm font-semibold text-[#128C40] transition-all duration-200 hover:bg-[#1EB858] hover:border-[#1EB858] hover:text-white"
                       >
                         <span className="inline-flex items-center gap-1.5 sm:gap-2 truncate">
                           <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -146,7 +146,7 @@ export function Services() {
               href={getBookingUrl(SITE_CONFIG.whatsappMessages.specialtyDefault)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-apice-800 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white whitespace-nowrap hover:bg-apice-900 transition-colors shrink-0"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1EB858] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white whitespace-nowrap shadow-[0_8px_20px_rgba(37,211,102,0.26)] hover:bg-[#179E4A] transition-colors shrink-0"
             >
               <WhatsAppIcon className="w-4 h-4" />
               <span>Tirar dúvidas no WhatsApp</span>

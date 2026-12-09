@@ -1,4 +1,4 @@
-import { MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { MapPin, ShieldCheck } from 'lucide-react';
 import {
   NAV_ITEMS,
   SITE_CONFIG,
@@ -51,7 +51,7 @@ export function Footer() {
               href={getWhatsAppUrl(SITE_CONFIG.whatsappMessages.hero)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-4 py-2.5 text-xs font-semibold text-white hover:bg-apice-700 hover:border-apice-600 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1EB858] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(37,211,102,0.26)] hover:bg-[#179E4A] transition-colors"
             >
               <WhatsAppIcon className="w-4 h-4" />
               <span>Agendar avaliação pelo WhatsApp</span>
@@ -114,7 +114,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2.5 hover:text-white transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-apice-200 shrink-0" />
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
                   <span>{SITE_CONFIG.whatsapp.display}</span>
                 </a>
               </li>

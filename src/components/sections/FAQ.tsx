@@ -46,7 +46,7 @@ export function FAQ() {
                   href={getWhatsAppUrl(SITE_CONFIG.whatsappMessages.contact)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-apice-800 px-5 py-3 text-sm font-semibold text-white hover:bg-apice-900 transition-colors"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1EB858] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(37,211,102,0.26)] hover:bg-[#179E4A] transition-colors"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   <span>Perguntar pelo WhatsApp</span>

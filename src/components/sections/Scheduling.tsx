@@ -1,4 +1,4 @@
-import { CalendarCheck2, MessageSquare, Sparkles } from 'lucide-react';
+import { CalendarCheck2, Sparkles } from 'lucide-react';
 import { SITE_CONFIG, getBookingUrl } from '../../data/siteConfig';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Reveal } from '../ui/Reveal';
@@ -7,7 +7,8 @@ import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 const STEPS = [
   {
     number: '01',
-    icon: MessageSquare,
+    icon: WhatsAppIcon,
+    isWhatsApp: true,
     title: 'Entre em contato pelo WhatsApp',
     description:
       'Clique no botão abaixo para iniciar uma conversa direta com a Ápice — sem cadastros longos ou burocracia.',
@@ -15,6 +16,7 @@ const STEPS = [
   {
     number: '02',
     icon: CalendarCheck2,
+    isWhatsApp: false,
     title: 'Converse com nossa equipe e solicite um horário',
     description:
       'Nossa equipe entende sua necessidade inicial e apresenta as opções de horários disponíveis para você.',
@@ -22,6 +24,7 @@ const STEPS = [
   {
     number: '03',
     icon: Sparkles,
+    isWhatsApp: false,
     title: 'Agende sua avaliação e conheça a Ápice',
     description:
       'Venha conhecer nosso espaço na Rua Dom Pedro II, 891 e dê o primeiro passo para cuidar do seu movimento.',
@@ -62,7 +65,13 @@ export function Scheduling() {
             return (
               <Reveal key={step.number} delay={index * 0.1}>
                 <div className="relative flex h-full flex-col items-center text-center rounded-[1.75rem] bg-white p-7 sm:p-8 border border-apice-800/12 shadow-[0_10px_30px_rgba(17,20,23,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-apice-800/25 hover:shadow-[0_18px_40px_rgba(17,20,23,0.08)]">
-                  <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-apice-800 text-white shadow-[0_10px_24px_rgba(17,20,23,0.25)]">
+                  <div
+                    className={`relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl text-white ${
+                      step.isWhatsApp
+                        ? 'bg-[#25D366] shadow-[0_10px_24px_rgba(37,211,102,0.34)]'
+                        : 'bg-apice-800 shadow-[0_10px_24px_rgba(17,20,23,0.25)]'
+                    }`}
+                  >
                     <Icon className="w-7 h-7" />
                     <span className="absolute -top-2.5 -right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-apice-100 text-xs font-extrabold text-apice-900 border-2 border-white">
                       {step.number}
@@ -95,7 +104,7 @@ export function Scheduling() {
                 href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 rounded-full bg-apice-800 px-8 sm:px-10 py-4 sm:py-4.5 text-sm sm:text-base font-bold uppercase tracking-wide text-white shadow-[0_14px_34px_rgba(17,20,23,0.28)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 hover:shadow-[0_20px_42px_rgba(17,20,23,0.34)]"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-[#1EB858] px-8 sm:px-10 py-4 sm:py-4.5 text-sm sm:text-base font-bold uppercase tracking-wide text-white shadow-[0_14px_34px_rgba(37,211,102,0.32)] transition-all duration-200 hover:bg-[#179E4A] hover:-translate-y-0.5 hover:shadow-[0_20px_42px_rgba(37,211,102,0.4)]"
               >
                 <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span>QUERO AGENDAR MINHA AVALIAÇÃO</span>

@@ -79,7 +79,7 @@ export function Hero() {
                 href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-apice-800 px-7 py-4 text-base font-semibold text-white shadow-[0_14px_30px_rgba(17,20,23,0.24)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(17,20,23,0.3)]"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#1EB858] px-7 py-4 text-base font-semibold text-white shadow-[0_14px_30px_rgba(37,211,102,0.3)] transition-all duration-200 hover:bg-[#179E4A] hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(37,211,102,0.38)]"
               >
                 <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span>Agende sua avaliação</span>
@@ -161,7 +161,7 @@ export function Hero() {
                   href={bookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-apice-50 px-3.5 py-2 text-xs font-semibold text-apice-800 hover:bg-apice-100 transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#E9FBF0] border border-[#25D366]/30 px-3.5 py-2 text-xs font-semibold text-[#128C40] hover:bg-[#1EB858] hover:text-white transition-colors shrink-0"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5" />
                   <span>{SITE_CONFIG.whatsapp.display}</span>

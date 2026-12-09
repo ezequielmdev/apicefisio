@@ -4,8 +4,6 @@ import {
   Clock,
   ExternalLink,
   MapPin,
-  Phone,
-  Send,
   ShieldCheck,
 } from 'lucide-react';
 import {
@@ -100,8 +98,8 @@ export function Contact() {
 
                 {/* WhatsApp */}
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-apice-800 text-white">
-                    <Phone className="w-5 h-5" />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-[0_8px_20px_rgba(37,211,102,0.28)]">
+                    <WhatsAppIcon className="w-5 h-5" />
                   </div>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-apice-700">
@@ -156,7 +154,7 @@ export function Contact() {
                     href={whatsappContactUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-apice-800 px-5 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-apice-900 transition-colors"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#1EB858] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(37,211,102,0.28)] hover:bg-[#179E4A] transition-colors"
                   >
                     <WhatsAppIcon className="w-4 h-4 shrink-0" />
                     <span>Conversar pelo WhatsApp</span>
@@ -352,9 +350,9 @@ export function Contact() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-apice-800 px-6 py-4 text-sm sm:text-base font-semibold text-white shadow-[0_12px_28px_rgba(17,20,23,0.22)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 cursor-pointer"
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#1EB858] px-6 py-4 text-sm sm:text-base font-semibold text-white shadow-[0_12px_28px_rgba(37,211,102,0.3)] transition-all duration-200 hover:bg-[#179E4A] hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <Send className="w-4 h-4" />
+                  <WhatsAppIcon className="w-5 h-5" />
                   <span>Enviar mensagem pelo WhatsApp</span>
                 </button>
 

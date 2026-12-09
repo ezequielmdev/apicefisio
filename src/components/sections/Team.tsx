@@ -181,7 +181,7 @@ export function Team() {
                         href={bookingUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-apice-800 px-3 py-2 sm:px-5 sm:py-3 text-[11px] sm:text-sm font-semibold text-white transition-all duration-200 hover:bg-apice-900 hover:shadow-md"
+                        className="inline-flex w-full items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[#1EB858] px-3 py-2 sm:px-5 sm:py-3 text-[11px] sm:text-sm font-semibold text-white shadow-[0_8px_20px_rgba(37,211,102,0.24)] transition-all duration-200 hover:bg-[#179E4A] hover:shadow-md"
                       >
                         <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                         <span className="sm:hidden">Agendar</span>
@@ -303,7 +303,7 @@ export function Team() {
                         href={getBookingUrl(selectedMember.whatsappMessage)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-apice-800 px-5 py-3.5 text-sm font-semibold text-white hover:bg-apice-900 transition-colors"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1EB858] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(37,211,102,0.28)] hover:bg-[#179E4A] transition-colors"
                       >
                         <WhatsAppIcon className="w-4 h-4" />
                         <span>Agendar avaliação pelo WhatsApp</span>

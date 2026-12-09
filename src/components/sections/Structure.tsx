@@ -62,7 +62,7 @@ export function Structure() {
               href={getBookingUrl(SITE_CONFIG.whatsappMessages.scheduling)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-apice-800/20 bg-white px-5 py-3 text-sm font-semibold text-apice-800 hover:bg-apice-800 hover:text-white transition-all duration-200 shadow-sm"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1EB858] px-5 py-3 text-sm font-semibold text-white hover:bg-[#179E4A] transition-all duration-200 shadow-[0_8px_20px_rgba(37,211,102,0.26)]"
             >
               <WhatsAppIcon className="w-4 h-4" />
               <span>Agende uma visita</span>
@@ -188,7 +188,7 @@ export function Structure() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-apice-50 px-5 py-2.5 text-xs sm:text-sm font-semibold text-apice-800 hover:bg-apice-800 hover:text-white transition-colors self-start"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E9FBF0] border border-[#25D366]/25 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#128C40] hover:bg-[#1EB858] hover:border-[#1EB858] hover:text-white transition-colors self-start"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   <span>Saber mais sobre Laser</span>
@@ -225,7 +225,7 @@ export function Structure() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-apice-50 px-5 py-2.5 text-xs sm:text-sm font-semibold text-apice-800 hover:bg-apice-800 hover:text-white transition-colors self-start"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E9FBF0] border border-[#25D366]/25 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#128C40] hover:bg-[#1EB858] hover:border-[#1EB858] hover:text-white transition-colors self-start"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   <span>Saber mais sobre TENS e FES</span>

@@ -100,7 +100,7 @@ export function Header() {
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-apice-800 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(17,20,23,0.22)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(17,20,23,0.28)] active:translate-y-0"
+              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#1EB858] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(37,211,102,0.3)] transition-all duration-200 hover:bg-[#179E4A] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(37,211,102,0.38)] active:translate-y-0"
             >
               <WhatsAppIcon className="w-4 h-4 shrink-0" />
               <span>Agende sua avaliação</span>
@@ -161,7 +161,7 @@ export function Header() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2.5 w-full rounded-full bg-apice-800 px-5 py-3.5 text-sm font-semibold text-white shadow-md hover:bg-apice-900 transition-colors"
+                  className="flex items-center justify-center gap-2.5 w-full rounded-full bg-[#1EB858] px-5 py-3.5 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(37,211,102,0.28)] hover:bg-[#179E4A] transition-colors"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   <span>Agende sua avaliação</span>
