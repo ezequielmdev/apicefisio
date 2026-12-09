@@ -25,19 +25,20 @@ export interface TeamMember {
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    id: 'profissional-1',
-    isPlaceholder: true,
-    name: 'Nome do(a) Profissional 01',
-    role: 'Fisioterapeuta — Fisioterapia Funcional',
-    specialties: ['Fisioterapia Funcional', 'Avaliação do Movimento'],
-    education: 'Graduação e especializações — [inserir formação acadêmica]',
+    id: 'eduardo-serafim-oliveira',
+    isPlaceholder: false,
+    name: 'Eduardo Serafim de Oliveira',
+    role: 'Fisioterapeuta — Fisioterapia Convencional',
+    specialties: ['Fisioterapia Convencional'],
+    education: 'Graduado em Fisioterapia',
     crefito: 'CREFITO — [inserir registro]',
-    bio: 'Espaço reservado para uma breve apresentação profissional, áreas de foco no atendimento e abordagem de cuidado ao paciente.',
-    photo: './images/team-1.jpg',
-    photoAlt: 'Retrato ilustrativo de profissional de fisioterapia (modelo editável)',
+    bio: 'Fisioterapeuta graduado em Fisioterapia, com atuação em fisioterapia convencional voltada ao cuidado individualizado, à recuperação do movimento e à qualidade de vida de cada paciente.',
+    photo: './images/eduardo-serafim.jpg',
+    photoAlt:
+      'Retrato profissional de Eduardo Serafim de Oliveira, fisioterapeuta na Ápice Fisioterapia Funcional',
     instagramUrl: '',
     whatsappMessage:
-      'Olá! Gostaria de agendar uma avaliação com a equipe da Ápice Fisioterapia Funcional.',
+      'Olá! Gostaria de agendar uma avaliação com Eduardo Serafim de Oliveira na Ápice Fisioterapia Funcional.',
   },
   {
     id: 'profissional-2',

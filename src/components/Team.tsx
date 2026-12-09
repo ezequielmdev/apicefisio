@@ -133,11 +133,12 @@ export function Team() {
               <Award className="w-5 h-5 text-apice-800 shrink-0 mt-0.5" />
               <p className="leading-relaxed">
                 <strong className="font-semibold text-apice-900">
-                  Conteúdo demonstrativo preparado para edição:
+                  Perfis demonstrativos preparados para edição:
                 </strong>{' '}
-                os perfis acima são modelos estruturais sem nomes ou registros
-                fictícios. Antes da publicação, basta preencher os dados oficiais
-                da equipe (fotos, formações e CREFITO) em{' '}
+                os cartões identificados como demonstrativos são modelos
+                estruturais sem nomes ou registros fictícios. Para adicionar ou
+                atualizar os demais profissionais da equipe (fotos, formações e
+                CREFITO), basta editar{' '}
                 <code className="rounded bg-white px-1.5 py-0.5 text-xs font-semibold text-apice-800 border border-apice-800/15">
                   src/data/team.ts
                 </code>{' '}
