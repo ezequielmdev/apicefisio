@@ -1,15 +1,15 @@
-import { SITE_CONFIG, getWhatsAppUrl } from '../data/siteConfig';
-import { WhatsAppIcon } from './icons/WhatsAppIcon';
+import { SITE_CONFIG, getWhatsAppUrl } from '../../data/siteConfig';
+import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 
 export function FloatingWhatsApp() {
   const url = getWhatsAppUrl(SITE_CONFIG.whatsappMessages.floating);
 
   return (
-    <div className="group fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-3">
-      {/* Tooltip discreta exibida ao passar o mouse no desktop (não obstrui conteúdo) */}
+    <div className="group hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-3">
+      {/* Tooltip discreta exibida ao passar o mouse no desktop */}
       <span
         aria-hidden="true"
-        className="pointer-events-none hidden md:inline-flex items-center rounded-full bg-white/95 backdrop-blur-md px-4 py-2 text-xs font-semibold text-apice-900 shadow-[0_10px_28px_rgba(17,20,23,0.14)] border border-apice-800/12 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
+        className="pointer-events-none inline-flex items-center rounded-full bg-white/95 backdrop-blur-md px-4 py-2 text-xs font-semibold text-apice-900 shadow-[0_10px_28px_rgba(17,20,23,0.14)] border border-apice-800/12 opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
       >
         Agende pelo WhatsApp
       </span>

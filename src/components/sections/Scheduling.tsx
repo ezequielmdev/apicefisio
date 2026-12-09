@@ -1,8 +1,8 @@
 import { CalendarCheck2, MessageSquare, Sparkles } from 'lucide-react';
-import { SITE_CONFIG, getBookingUrl } from '../data/siteConfig';
-import { SectionHeader } from './ui/SectionHeader';
-import { Reveal } from './ui/Reveal';
-import { WhatsAppIcon } from './icons/WhatsAppIcon';
+import { SITE_CONFIG, getBookingUrl } from '../../data/siteConfig';
+import { SectionHeader } from '../ui/SectionHeader';
+import { Reveal } from '../ui/Reveal';
+import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 
 const STEPS = [
   {

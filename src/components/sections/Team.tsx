@@ -4,12 +4,12 @@ import {
   GraduationCap,
   Users,
 } from 'lucide-react';
-import { TEAM_MEMBERS } from '../data/team';
-import { getBookingUrl } from '../data/siteConfig';
-import { SectionHeader } from './ui/SectionHeader';
-import { Reveal } from './ui/Reveal';
-import { WhatsAppIcon } from './icons/WhatsAppIcon';
-import { InstagramIcon } from './icons/SocialIcons';
+import { TEAM_MEMBERS } from '../../data/team';
+import { getBookingUrl } from '../../data/siteConfig';
+import { SectionHeader } from '../ui/SectionHeader';
+import { Reveal } from '../ui/Reveal';
+import { WhatsAppIcon } from '../icons/WhatsAppIcon';
+import { InstagramIcon } from '../icons/SocialIcons';
 
 export function Team() {
   const hasPlaceholders = TEAM_MEMBERS.some((member) => member.isPlaceholder);

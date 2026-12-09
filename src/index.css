@@ -4,7 +4,7 @@
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  /* Paleta Grafite Arquitetônico & Cinza Studio (a logo verde permanece original como assinatura) */
+  /* Paleta Grafite Arquitetônico & Cinza Studio (logo verde preservada como assinatura) */
   --color-apice-950: #111417;
   --color-apice-900: #1B2025;
   --color-apice-800: #262C32;
@@ -24,6 +24,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -31,11 +32,32 @@
     color: var(--color-ink);
     background-color: #ffffff;
     overflow-x: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
+  }
+}
+
+/* Proteção básica contra raspagem por impressão/PDF */
+@media print {
+  body {
+    display: none !important;
   }
 }
 

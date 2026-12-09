@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, MapPin } from 'lucide-react';
-import { SITE_CONFIG, getBookingUrl } from '../data/siteConfig';
-import { WhatsAppIcon } from './icons/WhatsAppIcon';
+import { SITE_CONFIG, getBookingUrl } from '../../data/siteConfig';
+import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 
 const HERO_PILLARS = [
   'Atendimento individualizado',

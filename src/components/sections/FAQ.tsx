@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, MessageCircleQuestion } from 'lucide-react';
-import { FAQ_ITEMS } from '../data/faq';
-import { SITE_CONFIG, getWhatsAppUrl } from '../data/siteConfig';
-import { SectionHeader } from './ui/SectionHeader';
-import { Reveal } from './ui/Reveal';
-import { WhatsAppIcon } from './icons/WhatsAppIcon';
+import { FAQ_ITEMS } from '../../data/faq';
+import { SITE_CONFIG, getWhatsAppUrl } from '../../data/siteConfig';
+import { SectionHeader } from '../ui/SectionHeader';
+import { Reveal } from '../ui/Reveal';
+import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 
 export function FAQ() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);

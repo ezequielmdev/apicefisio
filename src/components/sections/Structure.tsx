@@ -2,11 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
-import { STRUCTURE_PHOTOS } from '../data/structure';
-import { SITE_CONFIG, getBookingUrl } from '../data/siteConfig';
-import { SectionHeader } from './ui/SectionHeader';
-import { Reveal } from './ui/Reveal';
-import { WhatsAppIcon } from './icons/WhatsAppIcon';
+import { STRUCTURE_PHOTOS } from '../../data/structure';
+import { SITE_CONFIG, getBookingUrl } from '../../data/siteConfig';
+import { SectionHeader } from '../ui/SectionHeader';
+import { Reveal } from '../ui/Reveal';
+import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 
 export function Structure() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);

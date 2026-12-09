@@ -10,9 +10,9 @@ import {
 import {
   DIFFERENTIALS,
   type DifferentialIconKey,
-} from '../data/differentials';
-import { SectionHeader } from './ui/SectionHeader';
-import { Reveal } from './ui/Reveal';
+} from '../../data/differentials';
+import { SectionHeader } from '../ui/SectionHeader';
+import { Reveal } from '../ui/Reveal';
 
 const ICON_MAP: Record<DifferentialIconKey, LucideIcon> = {
   userCheck: UserCheck,

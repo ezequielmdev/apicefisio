@@ -5,8 +5,8 @@ import {
   NAV_ITEMS,
   SITE_CONFIG,
   getBookingUrl,
-} from '../data/siteConfig';
-import { WhatsAppIcon } from './icons/WhatsAppIcon';
+} from '../../data/siteConfig';
+import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);

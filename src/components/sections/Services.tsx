@@ -5,11 +5,11 @@ import {
   SERVICES,
   SERVICE_CATEGORIES,
   type ServiceCategory,
-} from '../data/services';
-import { SITE_CONFIG, getBookingUrl } from '../data/siteConfig';
-import { SectionHeader } from './ui/SectionHeader';
-import { Reveal } from './ui/Reveal';
-import { WhatsAppIcon } from './icons/WhatsAppIcon';
+} from '../../data/services';
+import { SITE_CONFIG, getBookingUrl } from '../../data/siteConfig';
+import { SectionHeader } from '../ui/SectionHeader';
+import { Reveal } from '../ui/Reveal';
+import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 
 export function Services() {
   const [selectedCategory, setSelectedCategory] =

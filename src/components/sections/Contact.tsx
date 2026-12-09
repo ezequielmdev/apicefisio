@@ -6,16 +6,18 @@ import {
   MapPin,
   Phone,
   Send,
+  ShieldCheck,
 } from 'lucide-react';
 import {
   SITE_CONFIG,
   getGoogleMapsEmbedUrl,
   getGoogleMapsUrl,
   getWhatsAppUrl,
-} from '../data/siteConfig';
-import { SectionHeader } from './ui/SectionHeader';
-import { Reveal } from './ui/Reveal';
-import { WhatsAppIcon } from './icons/WhatsAppIcon';
+} from '../../data/siteConfig';
+import { useLgpd } from '../../context/LgpdContext';
+import { SectionHeader } from '../ui/SectionHeader';
+import { Reveal } from '../ui/Reveal';
+import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 
 const INTEREST_OPTIONS = [
   'Agendar avaliação inicial',
@@ -26,14 +28,18 @@ const INTEREST_OPTIONS = [
 ];
 
 export function Contact() {
+  const { externalMediaAllowed, savePreferences, openLegalModal } = useLgpd();
+
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [interest, setInterest] = useState(INTEREST_OPTIONS[0]);
   const [message, setMessage] = useState('');
+  const [lgpdAccepted, setLgpdAccepted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!lgpdAccepted) return;
 
     const lines = [
       'Olá! Encontrei o site da Ápice Fisioterapia Funcional e gostaria de conversar:',
@@ -42,7 +48,10 @@ export function Contact() {
       phone.trim() ? `*Telefone/WhatsApp:* ${phone.trim()}` : '',
       `*Assunto:* ${interest}`,
       message.trim() ? `*Mensagem:* ${message.trim()}` : '',
-    ].filter((line, index, arr) => line !== '' || (index > 0 && arr[index - 1] !== ''));
+    ].filter(
+      (line, index, arr) =>
+        line !== '' || (index > 0 && arr[index - 1] !== '')
+    );
 
     const url = getWhatsAppUrl(lines.join('\n'));
     window.open(url, '_blank', 'noopener,noreferrer');
@@ -51,7 +60,9 @@ export function Contact() {
 
   const mapsUrl = getGoogleMapsUrl();
   const mapsEmbedUrl = getGoogleMapsEmbedUrl();
-  const whatsappContactUrl = getWhatsAppUrl(SITE_CONFIG.whatsappMessages.contact);
+  const whatsappContactUrl = getWhatsAppUrl(
+    SITE_CONFIG.whatsappMessages.contact
+  );
 
   return (
     <section id="contato" className="bg-white py-20 sm:py-24 lg:py-28">
@@ -110,7 +121,7 @@ export function Contact() {
                   </div>
                 </div>
 
-                {/* Horários (sem inventar) */}
+                {/* Horários */}
                 <div className="flex items-start gap-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-apice-50 text-apice-800 border border-apice-800/15">
                     <Clock className="w-5 h-5" />
@@ -124,7 +135,9 @@ export function Contact() {
                       <ul className="mt-1 space-y-1 text-sm text-ink">
                         {SITE_CONFIG.businessHours.schedule.map((row) => (
                           <li key={row.days}>
-                            <strong className="font-semibold">{row.days}:</strong>{' '}
+                            <strong className="font-semibold">
+                              {row.days}:
+                            </strong>{' '}
                             {row.hours}
                           </li>
                         ))}
@@ -162,7 +175,7 @@ export function Contact() {
               </div>
             </Reveal>
 
-            {/* Mapa Interativo Google Maps */}
+            {/* Mapa Interativo Google Maps (respeita preferência LGPD) */}
             <Reveal delay={0.1}>
               <div className="relative z-0 isolate overflow-hidden rounded-[1.75rem] border border-apice-800/12 bg-surface shadow-[0_10px_30px_rgba(17,20,23,0.05)]">
                 <div className="flex items-center justify-between gap-3 px-5 py-3 bg-white border-b border-apice-800/10">
@@ -180,13 +193,39 @@ export function Contact() {
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
-                <iframe
-                  title={`Mapa de localização — ${SITE_CONFIG.brandName}, ${SITE_CONFIG.address.street}`}
-                  src={mapsEmbedUrl}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="block h-[270px] sm:h-[290px] w-full border-0 bg-apice-50"
-                />
+
+                {externalMediaAllowed ? (
+                  <iframe
+                    title={`Mapa de localização — ${SITE_CONFIG.brandName}, ${SITE_CONFIG.address.street}`}
+                    src={mapsEmbedUrl}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="block h-[270px] sm:h-[290px] w-full border-0 bg-apice-50"
+                  />
+                ) : (
+                  <div className="flex h-[270px] sm:h-[290px] flex-col items-center justify-center gap-3 p-6 text-center bg-surface">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-apice-800 shadow-sm border border-apice-800/10">
+                      <ShieldCheck className="w-6 h-6" />
+                    </div>
+                    <div className="max-w-sm">
+                      <p className="font-display text-sm font-bold text-ink">
+                        Mapa interativo protegido pela LGPD
+                      </p>
+                      <p className="mt-1 text-xs text-muted leading-relaxed">
+                        Para carregar o mapa incorporado do Google Maps, autorize
+                        conteúdo de terceiros ou abra a localização diretamente
+                        no botão acima.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => savePreferences(true)}
+                      className="rounded-full bg-apice-800 px-5 py-2.5 text-xs font-semibold text-white hover:bg-apice-950 transition-colors cursor-pointer"
+                    >
+                      Autorizar e carregar mapa
+                    </button>
+                  </div>
+                )}
               </div>
             </Reveal>
           </div>
@@ -288,6 +327,29 @@ export function Contact() {
                   />
                 </div>
 
+                {/* Consentimento explícito LGPD */}
+                <label className="flex items-start gap-3 rounded-xl bg-surface/80 p-3.5 border border-apice-800/10 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={lgpdAccepted}
+                    onChange={(e) => setLgpdAccepted(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 rounded border-apice-800/30 text-apice-800 focus:ring-apice-800"
+                  />
+                  <span className="text-xs text-muted leading-relaxed">
+                    Concordo com o envio destes dados para atendimento via
+                    WhatsApp, de acordo com a{' '}
+                    <button
+                      type="button"
+                      onClick={() => openLegalModal('privacy')}
+                      className="font-semibold text-apice-800 underline underline-offset-2 hover:text-apice-950 cursor-pointer"
+                    >
+                      Política de Privacidade (LGPD)
+                    </button>
+                    .
+                  </span>
+                </label>
+
                 <button
                   type="submit"
                   className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-apice-800 px-6 py-4 text-sm sm:text-base font-semibold text-white shadow-[0_12px_28px_rgba(17,20,23,0.22)] transition-all duration-200 hover:bg-apice-900 hover:-translate-y-0.5 cursor-pointer"
@@ -319,9 +381,9 @@ export function Contact() {
                 )}
 
                 <p className="text-xs text-muted leading-relaxed">
-                  Ao enviar, você será direcionado(a) para o aplicativo ou versão
-                  web do WhatsApp com sua mensagem preenchida. Nenhum dado é
-                  armazenado em servidores externos.
+                  Ao enviar, você será direcionado(a) ao WhatsApp oficial com sua
+                  mensagem preenchida. Nenhum dado é armazenado em servidores
+                  externos por este site.
                 </p>
               </form>
             </div>

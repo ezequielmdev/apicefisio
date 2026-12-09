@@ -6,10 +6,10 @@ import {
   Target,
   UserCheck,
 } from 'lucide-react';
-import { SITE_CONFIG, getBookingUrl } from '../data/siteConfig';
-import { Reveal } from './ui/Reveal';
-import { SectionHeader } from './ui/SectionHeader';
-import { WhatsAppIcon } from './icons/WhatsAppIcon';
+import { SITE_CONFIG, getBookingUrl } from '../../data/siteConfig';
+import { Reveal } from '../ui/Reveal';
+import { SectionHeader } from '../ui/SectionHeader';
+import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 
 const ABOUT_HIGHLIGHTS = [
   {
