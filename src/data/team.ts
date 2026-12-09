@@ -35,11 +35,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     education: 'Graduado em Fisioterapia',
     crefito: 'CREFITO — [inserir registro]',
     bio: 'Fisioterapeuta graduado em Fisioterapia, com atuação em fisioterapia convencional voltada ao cuidado individualizado, à recuperação do movimento e à qualidade de vida de cada paciente.',
-    photo: './images/eduardo-serafim-circulo.png',
+    photo: './images/eduardo-serafim-full.jpg',
     photoAlt:
       'Retrato profissional de Eduardo Serafim de Oliveira, fisioterapeuta na Ápice Fisioterapia Funcional',
-    photoFit: 'contain',
-    photoBg: '#F4F5F7',
     instagramUrl: '',
     whatsappMessage:
       'Olá! Gostaria de agendar uma avaliação com Eduardo Serafim de Oliveira na Ápice Fisioterapia Funcional.',
