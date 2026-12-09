@@ -22,28 +22,65 @@ const INTEREST_OPTIONS = [
   'Fisioterapia Funcional',
   'Treinamento Funcional',
   'Reabilitação Física',
+  'Laser de Recuperação Celular',
+  'Eletroterapia — TENS e FES',
   'Informações gerais',
 ];
+
+function formatBrazilPhone(raw: string): string {
+  const digits = raw.replace(/\D/g, '').slice(0, 11);
+  if (digits.length === 0) return '';
+  if (digits.length <= 2) return `(${digits}`;
+  if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+  if (digits.length <= 10) {
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+  }
+  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+}
+
+function isValidBrazilPhone(formatted: string): boolean {
+  const digits = formatted.replace(/\D/g, '');
+  if (digits.length < 10 || digits.length > 11) return false;
+  const ddd = Number(digits.slice(0, 2));
+  if (ddd < 11 || ddd > 99) return false;
+  if (digits.length === 11 && digits[2] !== '9') return false;
+  return true;
+}
 
 export function Contact() {
   const { externalMediaAllowed, savePreferences, openLegalModal } = useLgpd();
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [phoneError, setPhoneError] = useState('');
   const [interest, setInterest] = useState(INTEREST_OPTIONS[0]);
   const [message, setMessage] = useState('');
   const [lgpdAccepted, setLgpdAccepted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  const handlePhoneChange = (value: string) => {
+    const formatted = formatBrazilPhone(value);
+    setPhone(formatted);
+    if (phoneError) setPhoneError('');
+    if (submitted) setSubmitted(false);
+  };
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!lgpdAccepted) return;
+
+    if (!isValidBrazilPhone(phone)) {
+      setPhoneError(
+        'Digite um número válido com DDD no padrão (51) 99999-9999.'
+      );
+      return;
+    }
 
     const lines = [
       'Olá! Encontrei o site da Ápice Fisioterapia Funcional e gostaria de conversar:',
       '',
       `*Nome:* ${name.trim()}`,
-      phone.trim() ? `*Telefone/WhatsApp:* ${phone.trim()}` : '',
+      `*Telefone/WhatsApp:* ${phone}`,
       `*Assunto:* ${interest}`,
       message.trim() ? `*Mensagem:* ${message.trim()}` : '',
     ].filter(
@@ -251,6 +288,8 @@ export function Contact() {
                     id="contact-name"
                     type="text"
                     required
+                    maxLength={80}
+                    autoComplete="name"
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
@@ -272,15 +311,30 @@ export function Contact() {
                     <input
                       id="contact-phone"
                       type="tel"
+                      inputMode="numeric"
+                      autoComplete="tel-national"
                       required
+                      maxLength={15}
                       value={phone}
-                      onChange={(e) => {
-                        setPhone(e.target.value);
-                        if (submitted) setSubmitted(false);
-                      }}
+                      onChange={(e) => handlePhoneChange(e.target.value)}
                       placeholder="(51) 99999-9999"
-                      className="w-full rounded-xl border border-apice-800/15 bg-surface/60 px-4 py-3.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-apice-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-apice-800/15"
+                      aria-invalid={Boolean(phoneError)}
+                      aria-describedby={phoneError ? 'contact-phone-error' : undefined}
+                      className={`w-full rounded-xl border bg-surface/60 px-4 py-3.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
+                        phoneError
+                          ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20'
+                          : 'border-apice-800/15 focus:border-apice-800 focus:ring-apice-800/15'
+                      }`}
                     />
+                    {phoneError && (
+                      <p
+                        id="contact-phone-error"
+                        role="alert"
+                        className="mt-1.5 text-xs font-medium text-rose-600"
+                      >
+                        {phoneError}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -315,6 +369,7 @@ export function Contact() {
                   <textarea
                     id="contact-message"
                     rows={4}
+                    maxLength={500}
                     value={message}
                     onChange={(e) => {
                       setMessage(e.target.value);
