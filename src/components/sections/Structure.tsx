@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Expand, Sparkles, X, Zap } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { STRUCTURE_PHOTOS } from '../../data/structure';
 import { SITE_CONFIG, getBookingUrl } from '../../data/siteConfig';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Reveal } from '../ui/Reveal';
 import { WhatsAppIcon } from '../icons/WhatsAppIcon';
+import {
+  ElectrotherapyIcon,
+  LaserTherapyIcon,
+} from '../icons/TechAnimatedIcons';
 
 export function Structure() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -162,13 +166,13 @@ export function Structure() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             <Reveal delay={0.05}>
-              <div className="h-full rounded-2xl sm:rounded-[1.5rem] bg-white p-5 sm:p-7 border border-apice-800/12 shadow-[0_8px_28px_rgba(17,20,23,0.04)] flex flex-col justify-between gap-5">
+              <div className="group h-full rounded-2xl sm:rounded-[1.5rem] bg-white p-5 sm:p-7 border border-apice-800/12 shadow-[0_8px_28px_rgba(17,20,23,0.04)] flex flex-col justify-between gap-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(17,20,23,0.08)]">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-apice-800 text-white">
-                    <Sparkles className="w-5 h-5" />
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-50 to-white border border-rose-200/70 shadow-[0_8px_20px_rgba(244,63,94,0.14)] transition-transform duration-300 group-hover:scale-105">
+                    <LaserTherapyIcon />
                   </div>
                   <div>
-                    <span className="inline-block rounded-full bg-apice-50 px-2.5 py-0.5 text-[11px] font-semibold text-apice-800 border border-apice-800/10">
+                    <span className="inline-block rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600 border border-rose-200/70">
                       Fotobiomodulação
                     </span>
                     <h4 className="mt-2 font-display text-lg sm:text-xl font-bold text-ink">
@@ -197,13 +201,13 @@ export function Structure() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="h-full rounded-2xl sm:rounded-[1.5rem] bg-white p-5 sm:p-7 border border-apice-800/12 shadow-[0_8px_28px_rgba(17,20,23,0.04)] flex flex-col justify-between gap-5">
+              <div className="group h-full rounded-2xl sm:rounded-[1.5rem] bg-white p-5 sm:p-7 border border-apice-800/12 shadow-[0_8px_28px_rgba(17,20,23,0.04)] flex flex-col justify-between gap-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(17,20,23,0.08)]">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-apice-800 text-white">
-                    <Zap className="w-5 h-5" />
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-50 to-white border border-sky-200/70 shadow-[0_8px_20px_rgba(14,165,233,0.14)] transition-transform duration-300 group-hover:scale-105">
+                    <ElectrotherapyIcon />
                   </div>
                   <div>
-                    <span className="inline-block rounded-full bg-apice-50 px-2.5 py-0.5 text-[11px] font-semibold text-apice-800 border border-apice-800/10">
+                    <span className="inline-block rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 border border-sky-200/70">
                       Eletroterapia Clínica
                     </span>
                     <h4 className="mt-2 font-display text-lg sm:text-xl font-bold text-ink">
