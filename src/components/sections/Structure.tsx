@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, Sparkles, X, Zap } from 'lucide-react';
 import { STRUCTURE_PHOTOS } from '../../data/structure';
 import { SITE_CONFIG, getBookingUrl } from '../../data/siteConfig';
 import { SectionHeader } from '../ui/SectionHeader';
@@ -144,6 +144,96 @@ export function Structure() {
           ilustrativas preparadas para fácil substituição pelas fotografias
           oficiais do estúdio.
         </p>
+
+        {/* Recursos e Tecnologias Terapêuticas do Estúdio */}
+        <div className="mt-12 sm:mt-16">
+          <Reveal>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-apice-700">
+                  Recursos Terapêuticos do Estúdio
+                </p>
+                <h3 className="mt-1 font-display text-xl sm:text-2xl font-bold text-ink">
+                  Tecnologia aliada à sua recuperação.
+                </h3>
+              </div>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <Reveal delay={0.05}>
+              <div className="h-full rounded-2xl sm:rounded-[1.5rem] bg-white p-5 sm:p-7 border border-apice-800/12 shadow-[0_8px_28px_rgba(17,20,23,0.04)] flex flex-col justify-between gap-5">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-apice-800 text-white">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="inline-block rounded-full bg-apice-50 px-2.5 py-0.5 text-[11px] font-semibold text-apice-800 border border-apice-800/10">
+                      Fotobiomodulação
+                    </span>
+                    <h4 className="mt-2 font-display text-lg sm:text-xl font-bold text-ink">
+                      Laser de Recuperação Celular
+                    </h4>
+                    <p className="mt-2 text-sm text-muted leading-relaxed">
+                      Utilizamos laser terapêutico para auxiliar na recuperação
+                      celular, modular processos inflamatórios e acelerar o
+                      conforto e a resposta tecidual durante o tratamento.
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href={getBookingUrl(
+                    'Olá! Gostaria de saber mais sobre o Laser de Recuperação Celular na Ápice.'
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-apice-50 px-5 py-2.5 text-xs sm:text-sm font-semibold text-apice-800 hover:bg-apice-800 hover:text-white transition-colors self-start"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>Saber mais sobre Laser</span>
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <div className="h-full rounded-2xl sm:rounded-[1.5rem] bg-white p-5 sm:p-7 border border-apice-800/12 shadow-[0_8px_28px_rgba(17,20,23,0.04)] flex flex-col justify-between gap-5">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-apice-800 text-white">
+                    <Zap className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="inline-block rounded-full bg-apice-50 px-2.5 py-0.5 text-[11px] font-semibold text-apice-800 border border-apice-800/10">
+                      Eletroterapia Clínica
+                    </span>
+                    <h4 className="mt-2 font-display text-lg sm:text-xl font-bold text-ink">
+                      Correntes TENS e FES
+                    </h4>
+                    <p className="mt-2 text-sm text-muted leading-relaxed">
+                      Contamos com <strong className="text-ink">TENS</strong>{' '}
+                      (estimulação elétrica nervosa transcutânea para alívio da
+                      dor) e <strong className="text-ink">FES</strong>{' '}
+                      (estimulação elétrica funcional para ativação e
+                      fortalecimento muscular assistido).
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href={getBookingUrl(
+                    'Olá! Gostaria de saber mais sobre os atendimentos com TENS e FES na Ápice.'
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-apice-50 px-5 py-2.5 text-xs sm:text-sm font-semibold text-apice-800 hover:bg-apice-800 hover:text-white transition-colors self-start"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>Saber mais sobre TENS e FES</span>
+                </a>
+              </div>
+            </Reveal>
+          </div>
+        </div>
       </div>
 
       {/* Lightbox Modal Interativo */}

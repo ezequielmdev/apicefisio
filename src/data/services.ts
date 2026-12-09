@@ -127,4 +127,28 @@ export const SERVICES: ServiceItem[] = [
       'Olá! Gostaria de saber mais sobre Fortalecimento Muscular na Ápice.',
     ctaLabel: 'Saiba mais',
   },
+  {
+    id: 'laser-recuperacao-celular',
+    title: 'Laser de Recuperação Celular',
+    category: 'Recuperação',
+    description:
+      'Recurso terapêutico utilizado no estúdio para estimular a recuperação celular, auxiliar no controle inflamatório e favorecer a regeneração tecidual.',
+    image: './images/structure-atendimento.jpg',
+    imageAlt: 'Ambiente clínico preparado para aplicação de laser de recuperação celular',
+    whatsappMessage:
+      'Olá! Gostaria de saber mais sobre o atendimento com Laser de Recuperação Celular na Ápice.',
+    ctaLabel: 'Agende sua avaliação',
+  },
+  {
+    id: 'tens-e-fes',
+    title: 'Eletroterapia — TENS e FES',
+    category: 'Recuperação',
+    description:
+      'Aplicação de correntes TENS (modulação e alívio da dor) e FES (estimulação elétrica funcional) como apoio ao processo de reabilitação.',
+    image: './images/service-traumato.jpg',
+    imageAlt: 'Atendimento fisioterapêutico com recursos de eletroterapia TENS e FES',
+    whatsappMessage:
+      'Olá! Gostaria de saber mais sobre atendimentos com TENS e FES na Ápice Fisioterapia Funcional.',
+    ctaLabel: 'Saiba mais',
+  },
 ];
